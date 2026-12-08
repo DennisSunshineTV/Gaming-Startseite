@@ -1,0 +1,115 @@
+body {
+  /* Farbiger Hintergrund, damit der Glaseffekt sichtbar ist */
+  min-height: 100svh;
+  background:
+    radial-gradient(circle at 20% 25%, #7c3aed 0, transparent 40%),
+    radial-gradient(circle at 80% 35%, #0891b2 0, transparent 40%),
+    radial-gradient(circle at 50% 85%, #db2777 0, transparent 45%),
+    #0f0f1a;
+  background-attachment: fixed;
+}
+
+#root {
+  /* Platz für maximal 4 Kacheln nebeneinander: 4 × 360px + 3 × 24px Abstand + 2 × 16px Rand */
+  width: calc(4 * 360px + 3 * 24px + 2 * 16px);
+  border-inline: none;
+
+  h1 {
+    color: #fff;
+  }
+}
+
+.subtitles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 40px;
+  padding: 0 16px 8px;
+
+  a {
+    padding: 12px 20px;
+    border: 1px solid rgba(144, 238, 144, 0.5);
+    border-radius: 12px;
+    background: rgba(8, 8, 16, 0.85);
+    color: #90ee90;
+    font-size: 24px;
+    text-decoration: none;
+
+    &:hover {
+      border-color: #90ee90;
+    }
+
+    &:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 4px;
+    }
+  }
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  padding: 24px 16px;
+
+  a {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    width: 360px;
+    max-width: 100%;
+    /* mindestens quadratisch, wächst bei viel Text */
+    min-height: min(360px, 100vw - 32px);
+    box-sizing: border-box;
+    padding: 24px;
+    text-align: center;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.18),
+      rgba(255, 255, 255, 0.05)
+    );
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+    color: #fff;
+    font-size: 32px;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      transform 0.25s,
+      border-color 0.25s,
+      box-shadow 0.25s;
+
+    .title {
+      color: #ff9f1c;
+    }
+
+    .description {
+      font-size: 18px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .details {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.4;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    &:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255, 255, 255, 0.5);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+    }
+    &:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 4px;
+    }
+  }
+}
